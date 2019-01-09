@@ -15,7 +15,7 @@ It allows for simulated and in-the-real work with the Robotnik Summit XL Steel r
 ## In-The-Real (ITR)
 
 1. launch the base in the real: `roslaunch icclab_summit_xl irlab_summit_xl_complete.launch`
-2. start the arm controllers and the arm hardware interface: `ROS_NAMESPACE=summit_xl roslaunch robotnik_ur5_moveit_config demo.launch`
+2. start the arm controllers and the arm hardware interface: `ROS_NAMESPACE=summit_xl roslaunch summit_xls_ur5_bringup ur5_complete.launch`
 3. on the remote laptop:
    - view and control navigation only (from the proj directory) with: `rviz -d rviz/irlab_summitxl.rviz`
    - start move_it and arm control with: `roslaunch icclab_summit_xl irlab_remote_grasping.launch`
