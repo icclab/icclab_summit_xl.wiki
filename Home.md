@@ -9,15 +9,19 @@ It allows for simulated and in-the-real work with the Robotnik Summit XL Steel r
 
 ## Simulation
 * The robot is configured with 2 lidar sensors that publish to one topic `laser/scan`.
-* To launch the simulation: `roslaunch icclab_turtlebot irlab_sim_summit_xls_complete.launch`.
+* To launch the navigation simulation: `roslaunch icclab_summit_xl irlab_sim_summit_xls_complete.launch`.
+* To launch the grasping simulation: `roslaunch icclab_summit_xl irlab_sim_summit_xls_grasping.launch`.
 
 ## In-The-Real (ITR)
 
-* To launch the base in the real: `roslaunch icclab_turtlebot irlab_summit_xl_complete.launch`
-  * To control the attached arm you will need to run this: `ROS_NAMESPACE=summit_xl roslaunch robotnik_ur5_moveit_config demo.launch`
+1. launch the base in the real: `roslaunch icclab_summit_xl irlab_summit_xl_complete.launch`
+2. start the arm controllers and the arm hardware interface: `ROS_NAMESPACE=summit_xl roslaunch robotnik_ur5_moveit_config demo.launch`
+3. on the remote laptop:
+   - view and control navigation only (from the proj directory) with: `rviz -d rviz/irlab_summitxl.rviz`
+   - start move_it and arm control with: `roslaunch icclab_summit_xl irlab_remote_grasping.launch`
 
 
-* This launch file assumes two [Scanse LIDARs](http://scanse.io) attached. These LIDARs have static udev rules to correspond to `/dev/front_lidar` and `/dev/rear_lidar`.
+* This launch files assume two [Scanse LIDARs](http://scanse.io) attached. These LIDARs have static udev rules to correspond to `/dev/front_lidar` and `/dev/rear_lidar`.
   * To set the static names the following rules are set in the file `/etc/udev/rules.d/99-persistent-lidar-usb.rules`(note `ATTRS{serial}` is physical device-specific):
     * `SUBSYSTEM=="tty", ATTRS{serial}=="DM00LKUX", SYMLINK="front_lidar", GROUP="dialout", MODE="0666", OWNER="summit"`
     * `SUBSYSTEM=="tty", ATTRS{serial}=="DO004TUJ", SYMLINK="rear_lidar", GROUP="dialout", MODE="0666", OWNER="summit"`
