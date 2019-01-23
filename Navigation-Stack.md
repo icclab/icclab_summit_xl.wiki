@@ -14,7 +14,9 @@ roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_amcl_and_mapse
 ````
 
 ## Debugging
-* Here is a very good [Navigation Tuning Guide](http://wiki.ros.org/navigation/Tutorials/Navigation%20Tuning%20Guide)
-* Add as an argument when bringing up robot `debug_mode:=true` which will publish voxel map
+Here is a very good [Navigation Tuning Guide](http://wiki.ros.org/navigation/Tutorials/Navigation%20Tuning%20Guide). Specifically look at the **Odometry** section which explains how to do sanity checks of the odometry performance.
+![Screenshot of setup for Odometry sanity check](https://github.com/icclab/icclab_summit_xl/blob/master/docs/images/odometry_check.png)
+
+Add as an argument when bringing up robot `debug_mode:=true` which will publish voxel map
 
 
