@@ -12,6 +12,11 @@ Run the following command to drive the robot by sending navigation goals in a pr
 ````
 roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_amcl_and_mapserver:=true map_file:=icclab/icclab_latest_map.yaml
 ````
+### SLAM
+Run the following command to do SLAM (Simultaneous Localization and Mapping) with gmapping. Note the angle increment of the sweep lidars had to be increased in order for gmapping to work (https://github.com/scanse/sweep-ros/issues/14).
+````
+roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_gmapping:=true
+````
 
 ## Debugging
 Here is a very good [Navigation Tuning Guide](http://wiki.ros.org/navigation/Tutorials/Navigation%20Tuning%20Guide). Specifically look at the **Odometry** section which explains how to do sanity checks of the odometry performance.
