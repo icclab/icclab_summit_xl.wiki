@@ -2,6 +2,8 @@
 This page gives useful information on the navigation stack that runs on Summit XL such as navigation modes, parameter descriptions, and debugging.
 
 ## Navigation Modes
+Note, currently only differential driving works and has been tested properly in autonomous mode (velocity limits of planner seem to be too low for omni driving to be possible). The following parameter in ``teb_local_planner_steel_params.yaml`` determines the differential driving behavior: ``weight_kinematics_nh: 5000``. Also note the default argument ``omni:=true`` in ``irlab_summit_xl_complete.launch`` sets everything in the stack for omni-drive even though actual driving behavior is diff. The argument is left as a motivation for proper omni driving in the future.
+
 ### Teleop
 Run the following command to manually control the robot with a keyboard ([ROS wiki source](http://wiki.ros.org/teleop_twist_keyboard)).
 ````
@@ -25,5 +27,8 @@ roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_gmapping:=true
 * This is a good reference for tuning the [teb local planner](http://wiki.ros.org/teb_local_planner/Tutorials/Frequently%20Asked%20Questions)
 
 * Add as an argument when bringing up robot `debug_mode:=true` which will publish voxel map
+
+## Known Issues
+
 
 
