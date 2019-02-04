@@ -14,7 +14,7 @@ Run the following command to drive the robot by sending navigation goals in a pr
 ````
 roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_amcl_and_mapserver:=true map_file:=icclab/icclab_latest_map.yaml
 ````
-**NOTE:** AMCL only accepts messages from a single topic and a single frame which is problematic with a 2-lidar setup. To solve this issue the `laserscan_multi_merger` node from [ira_laser_tools](https://github.com/iralabdisco/ira_laser_tools) is used to merge the laser scan topics to `laser_combined` and to the frame `summit_xl_base_link` (the [relay](http://wiki.ros.org/topic_tools/relay) ROS node is insufficient for this issue since it only merges topic messages and not frames).
+**NOTE:** AMCL only accepts messages from a single topic and a single frame which is problematic with a 2-lidar setup. To solve this issue the `laserscan_multi_merger` node from [ira_laser_tools](https://github.com/iralabdisco/ira_laser_tools) is used to merge the laser scan topics to `scan_combined` and to the frame `summit_xl_base_link` (the [relay](http://wiki.ros.org/topic_tools/relay) ROS node is insufficient for this issue since it only merges topic messages and not frames).
 
 ### GMapping
 Run the following command to do SLAM (Simultaneous Localization and Mapping) with gmapping. Note the angle increment of the sweep lidars had to be increased in order for gmapping to work (https://github.com/scanse/sweep-ros/issues/14).
