@@ -1,4 +1,4 @@
-# Navigation Stack
+# Welcome to the Navigation Stack Wiki!
 This page gives useful information on the navigation stack that runs on Summit XL such as navigation modes, parameter descriptions, and debugging.
 
 ## Navigation Modes
