@@ -4,7 +4,7 @@ The repository has the base scripts for the summit_xl robot (from Robotnik) at I
 It allows for simulated and in-the-real work with the Robotnik Summit XL Steel robot.
 
 ## Model
-  * The lidar scanners are [Scanse.io](http://scanse.io) ones but uses a Hokuyo UTM 30LX model but using a Scanse mesh.
+  * The lidar scanners are [Scanse.io](http://scanse.io) ones but uses a Hokuyo UTM 30LX model with a Scanse mesh.
   * Attached to the robotic base is a UR5 arm.
 
 ## Simulation
