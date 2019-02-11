@@ -27,6 +27,8 @@ roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_gmapping:=true
 
 
 ## Tuning/Debugging
+**NOTE:** Tuning parameters should be done in a systematic and controlled way. It is crucial to start experimenting with the system defaults and then tune parameters individually according to needs. Documentation of parameters should be added as comments in configuration files.
+
 **Effective way of tuning parameters:**
 ``rosrun rqt_reconfigure rqt_reconfigure``
 
