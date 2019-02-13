@@ -38,6 +38,8 @@ roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_gmapping:=true
 
 * This is a good reference for tuning the [teb local planner](http://wiki.ros.org/teb_local_planner/Tutorials/Frequently%20Asked%20Questions)
 
+* [ROS Navigation Tuning Guide](http://kaiyuzheng.me/documents/navguide.pdf)
+
 **Tuning argument:** Add as an argument when bringing up robot `debug_mode:=true` which will publish voxel map. Example shown below.
 ````
 roslaunch icclab_summit_xl irlab_summit_xl_complete.launch debug_mode:=true
