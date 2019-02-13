@@ -47,5 +47,6 @@ roslaunch icclab_summit_xl irlab_summit_xl_complete.launch debug_mode:=true
 
 ## Known Issues
 
-
+### laserscan_multi_merger node
+At laserscan_multi_merger.cpp line 74 `ros::Duration(5).sleep();` was added to fix subscribing issue when merger + lidar bringup is in same launch file. This forces the node to wait 5 seconds so that we are sure LaserScan topics are published and ready to be subscribed by laserscan_multi_merger node.
 
