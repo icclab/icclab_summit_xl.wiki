@@ -40,10 +40,18 @@ roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_gmapping:=true
 
 * [ROS Navigation Tuning Guide](http://kaiyuzheng.me/documents/navguide.pdf)
 
-**Tuning argument:** Add as an argument when bringing up robot `debug_mode:=true` which will publish voxel map. Example shown below.
+**Tuning argument:** Add as an argument when bringing up robot `debug_mode:=true` which will publish voxel map. Click checkbox next to *Voxel Grid* topic in RViz to view markers. Example shown below.
 ````
-roslaunch icclab_summit_xl irlab_summit_xl_complete.launch debug_mode:=true
+@ROBOT:$ roslaunch icclab_summit_xl irlab_summit_xl_complete.launch \ 
+> launch_amcl_and_mapserver:=true \
+> map_file:=icclab/icclab_latest_map.yaml \
+> debug_mode:=true
+@REMOTE_PC:$ rviz -d ~/catkin_ws/src/icclab_summit_xl/rviz/irlab_summitxl.rviz
 ````
+![Screenshot of voxel grid in rviz](https://github.com/icclab/icclab_summit_xl/blob/master/docs/images/voxel_grid_rviz.png)
+
+
+
 
 ## Known Issues
 
