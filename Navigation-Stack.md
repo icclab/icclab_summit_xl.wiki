@@ -51,10 +51,15 @@ roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_gmapping:=true
 ![Screenshot of voxel grid in rviz](https://github.com/icclab/icclab_summit_xl/blob/master/docs/images/voxel_grid_rviz.png)
 
 
-
-
-## Known Issues
+## Fixed Issues
 
 ### laserscan_multi_merger node
 At laserscan_multi_merger.cpp line 74 `ros::Duration(5).sleep();` was added to fix subscribing issue when merger + lidar bringup is in same launch file. This forces the node to wait 5 seconds so that we are sure LaserScan topics are published and ready to be subscribed by laserscan_multi_merger node.
+
+## Unresolved Issues
+
+### Clearing voxel grid layer on costmap
+The robot sometimes has an issue with clearing 3-D obstacles in the costmap specifically at short distances from the front depth camera. This distance has been observed to hover around the camera's blind spot. Below is some online discussion related to the problem.
+  * https://answers.ros.org/question/230995/3d-obstacles-forgotten-if-there-is-a-gap-between-3d-camera-fov-and-the-robot-base/
+  * https://answers.ros.org/question/282039/costmap_2d-marking-threshold/
 
