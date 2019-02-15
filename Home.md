@@ -15,7 +15,7 @@ It allows for simulated and in-the-real work with the Robotnik Summit XL Steel r
 ## In-The-Real (ITR)
 
 ### Navigation
-1. On the robot launch the base in the real: `roslaunch icclab_summit_xl irlab_summit_xl_complete.launch`
+1. On the robot launch the base and move_base: `roslaunch icclab_summit_xl irlab_summit_xl_complete.launch`
 2. On the remote laptop:
    - view and control navigation only (from the proj directory) with: `rviz -d rviz/irlab_summitxl.rviz`
 
