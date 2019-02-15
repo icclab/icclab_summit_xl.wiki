@@ -14,11 +14,18 @@ It allows for simulated and in-the-real work with the Robotnik Summit XL Steel r
 
 ## In-The-Real (ITR)
 
-1. launch the base in the real: `roslaunch icclab_summit_xl irlab_summit_xl_complete.launch`
-2. start the arm controllers and the arm hardware interface: `ROS_NAMESPACE=summit_xl roslaunch summit_xls_ur5_bringup ur5_complete.launch`
-3. on the remote laptop:
+### Navigation
+1. On the robot launch the base in the real: `roslaunch icclab_summit_xl irlab_summit_xl_complete.launch`
+2. On the remote laptop:
    - view and control navigation only (from the proj directory) with: `rviz -d rviz/irlab_summitxl.rviz`
-   - start move_it and arm control with: `roslaunch icclab_summit_xl irlab_remote_grasping.launch`
+
+### Arm control
+On the robot:
+1. Start base and robot model `roslaunch icclab_summit_xl irlab_summit_xl_grasping_no_move_it.launch`
+2. Start the arm `roslaunch icclab_summit_xl irlab_summit_xl_bringup_arm.launch`
+3. Start move_it `roslaunch icclab_summit_xl irlab_summit_xl_move_it.launch`
+On the remote laptop:
+4. Start rviz for arm control with: `roslaunch icclab_summit_xl irlab_remote_grasping.launch`
 
 
 * This launch files assume two [Scanse LIDARs](http://scanse.io) attached. These LIDARs have static udev rules to correspond to `/dev/front_lidar` and `/dev/rear_lidar`.
