@@ -8,7 +8,6 @@ It allows for simulated and in-the-real work with the Robotnik Summit XL Steel r
   * Attached to the robotic base is a UR5 arm.
 
 ## Simulation
-* The robot is configured with 2 lidar sensors that publish to one topic `laser/scan`.
 * To launch the navigation simulation: `roslaunch icclab_summit_xl irlab_sim_summit_xls_complete.launch`.
 * To launch the grasping simulation: `roslaunch icclab_summit_xl irlab_sim_summit_xls_grasping.launch`.
 
