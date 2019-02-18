@@ -76,9 +76,20 @@ roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_move_base:=tru
 ### laserscan_multi_merger node
 At laserscan_multi_merger.cpp line 74 `ros::Duration(5).sleep();` was added to fix subscribing issue when merger + lidar bringup is in same launch file. This forces the node to wait 5 seconds so that we are sure LaserScan topics are published and ready to be subscribed by laserscan_multi_merger node.
 
+### Clearing 2D obstacle layer on costmap
+This issue was originally seen with the Scanse Sweep LIDARs. "Ghost obstacles" (as the online community likes to refer them as) are points on the costmap that indicate no-longer-existing obstacles. There are many possible solutions to this issue and it depends on the sensor being used. The following parameters were modified:
+* In `costmap_common_params.yaml` the parameter `inf_is_valid` should be set to true for all sensors that return inf for invalid measurements
+   * `move_base/obstacle_2d_layer/scan_front/inf_is_valid true` 
+   * `move_base/obstacle_2d_layer/scan_rear/inf_is_valid true`
+* In `irlab_sweep2scan.launch` the parameter `range_max` was changed from 40.0 to 6.0
+   * `pointcloud_to_laserscan_front/range_max 6.0`
+   * `pointcloud_to_laserscan_rear/range_max 6.0`
+* In `costmap_common_params.yaml` the parameter `raytrace_range` should be set higher than the max valid measurement returned by the sensor
+   * `move_base/obstacle_2d_layer/raytrace_range 6.1`
+
 ## Unresolved Issues
 
-### Clearing voxel grid layer on costmap
+### Clearing voxel layer on costmap
 The robot sometimes has an issue with clearing 3-D obstacles in the costmap specifically at short distances from the front depth camera. This distance has been observed to hover around the camera's blind spot. Below is some online discussion related to the problem.
   * https://answers.ros.org/question/230995/3d-obstacles-forgotten-if-there-is-a-gap-between-3d-camera-fov-and-the-robot-base/
   * https://answers.ros.org/question/282039/costmap_2d-marking-threshold/
