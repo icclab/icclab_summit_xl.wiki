@@ -16,10 +16,12 @@ It allows for simulated and in-the-real work with the Robotnik Summit XL Steel r
 ### Navigation
 1. On the robot launch the base and move_base:
 
-   `roslaunch icclab_summit_xl irlab_summit_xl_complete.launch`
+   `roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_move_base:=true`
 2. On the remote laptop view and control navigation only (from the proj directory) with: 
 
    `rviz -d rviz/irlab_summitxl.rviz`
+
+Check the [Navigation Stack Wiki](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack) for more information.
 
 ### Arm control
 On the robot:
