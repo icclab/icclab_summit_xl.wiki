@@ -38,7 +38,7 @@ On the robot:
 On the remote laptop:  
   4. Start rviz for arm control with:
 
-     `roslaunch icclab_summit_xl irlab_remote_grasping.launch`
+     `roslaunch irlab_remote_grasping_no_move_it.launch`
 
 
 
