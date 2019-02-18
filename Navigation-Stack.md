@@ -74,7 +74,7 @@ roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_move_base:=tru
 ## Fixed Issues
 
 ### laserscan_multi_merger node
-At laserscan_multi_merger.cpp line 74 `ros::Duration(5).sleep();` was added to fix subscribing issue when merger + lidar bringup is in same launch file. This forces the node to wait 5 seconds so that we are sure LaserScan topics are published and ready to be subscribed by laserscan_multi_merger node.
+The ROS package [timed_roslaunch](http://wiki.ros.org/timed_roslaunch) is used to delay the bring-up of the laserscan_multi_merger node by 5 seconds which allows enough time for LaserScan topics to be published and ready to be subscribed by the laserscan_multi_merger node.
 
 ### Clearing 2D obstacle layer on costmap
 This issue was originally seen with the Scanse Sweep LIDARs. "Ghost obstacles" (as the online community likes to refer them as) are points on the costmap that indicate no-longer-existing obstacles. There are many possible solutions to this issue and it depends on the sensor being used. The following parameters were modified:
