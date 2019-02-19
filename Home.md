@@ -27,7 +27,7 @@ Check the [Navigation Stack Wiki](https://github.com/icclab/icclab_summit_xl/wik
 On the robot:
   1. Start base and robot model 
 
-     `roslaunch icclab_summit_xl irlab_summit_xl_grasping_no_move_it.launch`
+     `roslaunch icclab_summit_xl irlab_summit_xl_complete.launch`
   
   2. Start the arm 
 
