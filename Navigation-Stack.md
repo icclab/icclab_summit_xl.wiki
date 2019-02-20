@@ -26,6 +26,12 @@ roslaunch icclab_summit_xl irlab_summit_xl_complete.launch teleop:=true
 ````
 ### AMCL
 Run the following command to drive the robot by sending navigation goals in a pre-built map using AMCL and map_server. 
+
+Sim:
+````
+roslaunch icclab_summit_xl irlab_sim_summit_xls_complete.launch move_base_robot_a:=true amcl_and_mapserver_a:=true
+````
+ITR:
 ````
 roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_move_base:=true launch_amcl_and_mapserver:=true
 ````
@@ -36,14 +42,26 @@ roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_move_base:=tru
 **NOTE:** AMCL only accepts LaserScan messages from a single topic and a single frame which is problematic with a 2-lidar setup. To solve this issue the `laserscan_multi_merger` node from [ira_laser_tools](https://github.com/iralabdisco/ira_laser_tools) is used to merge the laser scan topics to `scan_combined` and to the frame `summit_xl_base_link` (the [relay](http://wiki.ros.org/topic_tools/relay) ROS node is insufficient for this issue since it just 'relays' two topics to one topic).
 
 ### GMapping
-Run the following command to do SLAM (Simultaneous Localization and Mapping) with gmapping. Maps should be saved in **icclab_summit_xl/maps**.
+Run the following command to do SLAM (Simultaneous Localization and Mapping) with GMapping. Maps should be saved in **icclab_summit_xl/maps**.
+
+Sim:
+````
+roslaunch icclab_summit_xl irlab_sim_summit_xls_complete move_base_robot_a:=true gmapping_robot_a:=true
+````
+ITR:
 ````
 roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_move_base:=true launch_gmapping:=true
 ````
 **NOTE:** Like AMCL, GMapping requires a single LaserScan topic + frame message so the `laserscan_multi_merger` node is again used here which also fixes the sweep lidar angle increment + GMapping [issue](https://github.com/scanse/sweep-ros/issues/14).
 
 ### Cartographer
+Cartographer is another SLAM algorithm (like GMapping) made by Google. The forked repository is [here](https://github.com/icclab/cartographer_ros) which contains [gathered notes](https://github.com/icclab/cartographer_ros/blob/master/docs/source/notes.rst) and useful information while experimenting with the cartographer.
 
+Sim:
+````
+roslaunch icclab_summit_xl irlab_sim_summit_xls_complete move_base_robot_a:=true
+ROS_NAMESPACE=summit_xl roslaunch cartographer_ros summit_xl_slam.launch use_sim_time:=true
+````
 
 ## Tuning/Debugging
 **NOTE:** Tuning parameters should be done in a systematic and controlled way. It is crucial to start experimenting with the system defaults and then tune parameters individually according to needs. Documentation of parameters should be added as comments in configuration files.
