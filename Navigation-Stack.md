@@ -112,7 +112,7 @@ _SOLUTION:_ The following parameters were modified:
 ### Clearing 3D obstacle layer (`VoxelLayer`) on costmap
 _ISSUE:_ The robot sometimes had an issue with clearing 3-D obstacles in the costmap specifically at short distances from the front depth camera. This distance was observed to hover around the camera's blind spot. 
 
-_SOLUTION:_ Recovery behavior was setup such that it would clear the `obstacle_3d_layer` whenever the planner would fail to find a plan. Below are screenshots of the solution working in simulation.
+_SOLUTION:_ Recovery behavior was setup such that it would clear the `obstacle_3d_layer` whenever the planner would fail to find a plan. This [commit](https://github.com/icclab/icclab_summit_xl/commit/ded4fcafacdbfb08c02fba20181bc8dc46b16b04) corresponds to the changes made. Below are screenshots of the solution working in simulation.
 
 ![](https://github.com/icclab/icclab_summit_xl/blob/master/docs/images/clearing_voxel_layer_1.png)
 ![](https://github.com/icclab/icclab_summit_xl/blob/master/docs/images/clearing_voxel_layer_2.png)
