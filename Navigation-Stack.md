@@ -75,6 +75,9 @@ ROS_NAMESPACE=summit_xl roslaunch cartographer_ros summit_xl_slam.launch use_sim
 **Effective way of tuning parameters:**
 ``rosrun rqt_reconfigure rqt_reconfigure``
 
+**Changing Logger level:**
+``rosrun rqt_logger_level rqt_logger_level``
+
 **Good tuning guides:**
 * Here is a very good [Navigation Tuning Guide](http://wiki.ros.org/navigation/Tutorials/Navigation%20Tuning%20Guide). Specifically look at the **Odometry** section which explains how to do sanity checks of the odometry performance.
 ![Screenshot of setup for Odometry sanity check](https://github.com/icclab/icclab_summit_xl/blob/master/docs/images/odometry_check.png)
