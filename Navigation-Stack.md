@@ -1,6 +1,12 @@
 # Welcome to the Navigation Stack wiki!
 This page gives useful information on the navigation stack that runs on Summit XL such as navigation modes, parameter descriptions, and debugging.
 
+## Viewing Navigation with RViz
+Launching the simulation launch files automatically brings up RViz with the navigation config. For ITR execute the following command to bring up RViz.
+````
+rviz -d ~/catkin_ws/src/icclab_summit_xl/rviz/irlab_summitxl.rviz
+````
+
 ## Navigation Modes
 **NOTE:** currently only differential driving works and has been tested properly in autonomous mode (velocity limits of planner seem to be too low for omni driving to be possible). The following parameter in ``teb_local_planner_steel_params.yaml`` determines the differential driving behavior: ``weight_kinematics_nh: 5000``. Also note the default argument ``omni:=true`` in ``irlab_summit_xl_complete.launch`` sets everything in the stack for omni-drive even though actual driving behavior is diff. The argument is left as motivation for proper omni driving to be implemented in the future.
 
