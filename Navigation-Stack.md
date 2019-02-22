@@ -128,3 +128,6 @@ _SOLUTION:_ Recovery behavior was setup such that it would clear the `obstacle_3
 ![](https://github.com/icclab/icclab_summit_xl/blob/master/docs/images/clearing_voxel_layer_3.png)
 
 ## Unresolved Issues
+
+### Planning in unknown areas
+Robot sometimes plans in areas that are unknown.
