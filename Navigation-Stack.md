@@ -22,6 +22,7 @@ rviz -d ~/catkin_ws/src/icclab_summit_xl/rviz/irlab_summitxl.rviz
         <arg name="x_init_pose" default="0"/>
         <arg name="y_init_pose" default="0"/>
         <arg name="z_init_pose" default="0"/>
+        <arg name="a_init_pose" default="0"/>
         <arg name="debug_mode" default="false"/>
 `````
 
@@ -43,7 +44,7 @@ roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_move_base:=tru
 ````
 * By default the brought up map is `icclab/icclab_latest_map.yaml` specified by the `map_file` argument
 * Maps are found and should be saved in the **icclab_summit_xl/maps** directory
-* Optional arguments are `x_init_pose`, `y_init_pose`, and `z_init_pose` which sets the initial pose of the robot on the map (can also be done with RViz **2D Pose Estimate** tool).
+* Optional arguments are `x_init_pose`, `y_init_pose`, `z_init_pose`, and `a_init_pose` which sets the initial pose of the robot on the map (can also be done with RViz **2D Pose Estimate** tool).
 
 **NOTE:** AMCL only accepts LaserScan messages from a single topic and a single frame which is problematic with a 2-lidar setup. To solve this issue the `laserscan_multi_merger` node from [ira_laser_tools](https://github.com/iralabdisco/ira_laser_tools) is used to merge the laser scan topics to `scan_combined` and to the frame `summit_xl_base_link` (the [relay](http://wiki.ros.org/topic_tools/relay) ROS node is insufficient for this issue since it just 'relays' two topics to one topic).
 
