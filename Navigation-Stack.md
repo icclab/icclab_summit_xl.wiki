@@ -129,7 +129,11 @@ _SOLUTION:_ Recovery behavior was setup such that it clears the `obstacle_3d_lay
 ![](https://github.com/icclab/icclab_summit_xl/blob/master/docs/images/clearing_voxel_layer_3.png)
 
 To further mitigate this issue, specifically when the planner does indeed find a valid plan, the [Spatio-Temporal Voxel Layer](http://wiki.ros.org/spatio_temporal_voxel_layer) was implemented to replace the default one. This improved voxel grid package has a `voxel_decay` parameter which clears voxels and hence costmap overtime. Commit [d4aae66](https://github.com/icclab/icclab_summit_xl/commit/5ddb9cedead7a779c12451467f1b3b3587836045) corresponds to the modifications made to incorporate this package.
-## Unresolved Issues
 
 ### Planning in unknown areas
-Robot sometimes plans in areas that are unknown.
+_ISSUE:_ Global planner was occasionally planning in unknown areas. 
+
+_SOLUTION:_ The config file `global_planner_params.yaml` was added to `move_base.launch` to replace the default `Navfn` global planner with `GlobalPlanner`. The parameter `allow_unknown` was set to `false` and in `costmap_common_params.yaml` the parameter `track_unknown_space` was set to `true`. 
+
+Another modification is the `obstacle_2d_layer` was removed from the global costmap due to the layer's high `raytrace_range` (set to properly clear 2D obstacles in local costmap) which was wrongly setting "unknown" space to "free".
+## Unresolved Issues
