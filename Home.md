@@ -4,7 +4,7 @@ The repository has the base scripts for the summit_xl robot (from Robotnik) at I
 It allows for simulated and in-the-real work with the Robotnik Summit XL Steel robot.
 
 ## Model
-  * The rear LIDAR sensor is a [Scanse sweep](https://www.sparkfun.com/products/retired/14117) (discontinued) and the front is a [RPLidar A1](http://www.slamtec.com/en/lidar/a1).
+  * The rear LIDAR sensor is a [Scanse sweep](https://www.sparkfun.com/products/retired/14117) (discontinued) and the front is a [LDS-01](http://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_01/) (LIDAR from TurtleBot 3).
   * Attached to the robotic base is a UR5 arm.
 
 ## Simulation
