@@ -44,8 +44,8 @@ On the remote laptop:
 
 
 
-* This launch files assume two [Scanse LIDARs](http://scanse.io) attached. These LIDARs have static udev rules to correspond to `/dev/front_lidar` and `/dev/rear_lidar`.
+* This launch files assumes one [Scanse LIDAR](http://scanse.io) and one [LDS-01](http://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_01/) attached. These LIDARs have static udev rules to correspond to `/dev/front_lidar` and `/dev/rear_lidar`.
   * To set the static names the following rules are set in the file `/etc/udev/rules.d/99-persistent-lidar-usb.rules`(note `ATTRS{serial}` is physical device-specific):
-    * `SUBSYSTEM=="tty", ATTRS{serial}=="DM00LKUX", SYMLINK="front_lidar", GROUP="dialout", MODE="0666", OWNER="summit"`
+    * `SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", SYMLINK+="front_lidar", GROUP="dialout", MODE="0666", OWNER="summit"`
     * `SUBSYSTEM=="tty", ATTRS{serial}=="DO004TUJ", SYMLINK="rear_lidar", GROUP="dialout", MODE="0666", OWNER="summit"`
-* Each LIDAR's scan is a point cloud that is converted to a laser scan. Each LIDAR scan is published on to a separate topic (`/summit_xl/scan_front` and `/summit_xl/scan_rear` respectively). Note: If there are no subscribers to these topics, no messages will be seen upon them.
+* Scanse LIDAR scan is a point cloud that is converted to a laser scan. Each LIDAR scan is published on to a separate topic (`/summit_xl/scan_front` and `/summit_xl/scan_rear` respectively). Note: If there are no subscribers to these topics, no messages will be seen upon them.
