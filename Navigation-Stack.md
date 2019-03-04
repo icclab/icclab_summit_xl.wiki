@@ -28,6 +28,8 @@ rviz -d ~/catkin_ws/src/icclab_summit_xl/rviz/irlab_summitxl.rviz
 
 ### Teleop
 Run the following command to manually control the robot with a keyboard ([ROS wiki source](http://wiki.ros.org/teleop_twist_keyboard)).
+
+ITR:
 ````
 roslaunch icclab_summit_xl irlab_summit_xl_complete.launch teleop:=true 
 ````
@@ -36,7 +38,7 @@ Run the following command to drive the robot by sending navigation goals in a pr
 
 Sim:
 ````
-roslaunch icclab_summit_xl irlab_sim_summit_xls_complete.launch move_base_robot_a:=true amcl_and_mapserver_a:=true
+roslaunch icclab_summit_xl irlab_sim_summit_xls_complete.launch move_base_robot_a:=true amcl_and_mapserver_a:=true launch_rviz_nav:=true
 ````
 ITR:
 ````
@@ -53,7 +55,7 @@ Run the following command to do SLAM (Simultaneous Localization and Mapping) wit
 
 Sim:
 ````
-roslaunch icclab_summit_xl irlab_sim_summit_xls_complete move_base_robot_a:=true gmapping_robot_a:=true
+roslaunch icclab_summit_xl irlab_sim_summit_xls_complete move_base_robot_a:=true gmapping_robot_a:=true launch_rviz_nav:=true
 ````
 ITR:
 ````
@@ -66,8 +68,8 @@ Cartographer is another SLAM algorithm (like GMapping) made by Google. The forke
 
 Sim:
 ````
-roslaunch icclab_summit_xl irlab_sim_summit_xls_complete move_base_robot_a:=true
-ROS_NAMESPACE=summit_xl roslaunch cartographer_ros summit_xl_slam.launch use_sim_time:=true
+roslaunch icclab_summit_xl irlab_sim_summit_xls_complete move_base_robot_a:=true launch_rviz_nav:=true
+ROS_NAMESPACE=summit_xl roslaunch cartographer_ros summit_xl_slam.launch use_sim_time:=true 
 ````
 
 ## Tuning/Debugging
