@@ -38,7 +38,7 @@ Run the following command to drive the robot by sending navigation goals in a pr
 
 Sim:
 ````
-roslaunch icclab_summit_xl irlab_sim_summit_xls_complete.launch move_base_robot_a:=true amcl_and_mapserver_a:=true launch_rviz_nav:=true
+roslaunch icclab_summit_xl irlab_sim_summit_xls_amcl.launch
 ````
 ITR:
 ````
@@ -55,7 +55,7 @@ Run the following command to do SLAM (Simultaneous Localization and Mapping) wit
 
 Sim:
 ````
-roslaunch icclab_summit_xl irlab_sim_summit_xls_complete move_base_robot_a:=true gmapping_robot_a:=true launch_rviz_nav:=true
+roslaunch icclab_summit_xl irlab_sim_summit_xls_gmapping.launch
 ````
 ITR:
 ````
