@@ -8,7 +8,7 @@ It allows for simulated and in-the-real work with the Robotnik Summit XL Steel r
   * Attached to the robotic base is a UR5 arm.
 
 ## Simulation
-* To launch the navigation simulation: `roslaunch icclab_summit_xl irlab_sim_summit_xls_complete.launch`.
+* To launch the navigation simulation with AMCL: `roslaunch icclab_summit_xl irlab_sim_summit_xls_amcl.launch`.
 * To launch the grasping simulation: `roslaunch icclab_summit_xl irlab_sim_summit_xls_grasping.launch`.
 
 ## In-The-Real (ITR)
