@@ -102,7 +102,7 @@ ROS_NAMESPACE=summit_xl roslaunch cartographer_ros summit_xl_slam.launch use_sim
 
 
 ## Fixed Issues
-
+A [blog post](https://blog.zhaw.ch/icclab/configuring-the-ros-navigation-stack-on-a-new-robot/) was written to expand on the issues discussed below.
 ### laserscan_multi_merger node
 _ISSUE:_ Node did not subscribe to LaserScan topics when it was in the same launch file as bring-up of sensors.
 
