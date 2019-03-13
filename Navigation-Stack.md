@@ -25,6 +25,22 @@ rviz -d ~/catkin_ws/src/icclab_summit_xl/rviz/irlab_summitxl.rviz
         <arg name="a_init_pose" default="0"/>
         <arg name="debug_mode" default="false"/>
 `````
+**Arguments to irlab_sim_summit_xls_complete.launch:**
+````
+        <!-- GAZEBO -->
+        <arg name="ros_planar_move_plugin" default="true"/> <!-- disables gazebo ros_control plugin -->
+        <arg name="gazebo_world" default="$(find icclab_summit_xl)/worlds/summit_xl_office.world"/>
+        <arg name="gazebo_gui" default="true"/>
+
+        <!-- NAV STACK PARAMS -->
+        <arg name="launch_rviz_nav" default="false"/>
+        <arg name="map_file_a" default="willow_garage/willow_garage.yaml"/>
+        <arg name="localization_robot_a" default="false"/>
+        <arg name="gmapping_robot_a" default="false"/>
+        <arg name="move_base_robot_a" default="false"/>
+        <arg name="amcl_and_mapserver_a" default="false"/>
+`````
+
 
 ### Teleop
 Run the following command to manually control the robot with a keyboard ([ROS wiki source](http://wiki.ros.org/teleop_twist_keyboard)).
@@ -40,6 +56,9 @@ Sim:
 ````
 roslaunch icclab_summit_xl irlab_sim_summit_xls_amcl.launch
 ````
+* By default the world brought up is `worlds/summit_xl_office.world` specified by the `gazebo_world` argument (world is same as the willow garage)
+* Set `gazebo_gui:=false` to disable the bring-up of the `gazebo_gui` node (decreases the computational load of gazebo)
+
 ITR:
 ````
 roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_move_base:=true launch_amcl_and_mapserver:=true
@@ -57,6 +76,10 @@ Sim:
 ````
 roslaunch icclab_summit_xl irlab_sim_summit_xls_gmapping.launch
 ````
+
+* By default the world brought up is `worlds/summit_xl_office.world` specified by the `gazebo_world` argument (world is same as the willow garage)
+* Set `gazebo_gui:=false` to disable the bring-up of the `gazebo_gui` node.
+
 ITR:
 ````
 roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_move_base:=true launch_gmapping:=true
