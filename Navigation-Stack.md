@@ -88,6 +88,11 @@ roslaunch icclab_summit_xl irlab_summit_xl_gmapping.launch sim:=false
 ````
 **NOTE:** Like AMCL, GMapping requires a single LaserScan topic + frame message so the `laserscan_multi_merger` node is again used here which also fixes the sweep lidar angle increment + GMapping [issue](https://github.com/scanse/sweep-ros/issues/14).
 
+Saving map with [map_server](http://wiki.ros.org/map_server):
+````
+rosrun map_server map_saver map:=/summit_xl/map -f ~/catkin_ws/src/icclab_summit_xl/maps/icclab/map
+````
+
 ### Cartographer
 Cartographer is another SLAM algorithm (like GMapping) made by Google. The forked repository is [here](https://github.com/icclab/cartographer_ros) which contains [gathered notes](https://github.com/icclab/cartographer_ros/blob/master/docs/source/notes.rst) and useful information while experimenting with the cartographer.
 
