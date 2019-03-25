@@ -8,7 +8,7 @@ It allows for simulated and in-the-real work with the Robotnik Summit XL Steel r
   * Attached to the robotic base is a UR5 arm.
 
 ## Simulation
-* To launch the navigation simulation with AMCL: `roslaunch icclab_summit_xl irlab_sim_summit_xls_amcl.launch`.
+* To launch the navigation simulation with AMCL: `roslaunch icclab_summit_xl irlab_summit_xl_amcl.launch`.
 * To launch the grasping simulation: `roslaunch icclab_summit_xl irlab_sim_summit_xls_grasping.launch`.
 
 ## In-The-Real (ITR)
@@ -16,7 +16,7 @@ It allows for simulated and in-the-real work with the Robotnik Summit XL Steel r
 ### Navigation
 1. On the robot launch the base and move_base:
 
-   `roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_move_base:=true`
+   `roslaunch icclab_summit_xl irlab_summit_xl_amcl.launch sim:=false`
 2. On the remote laptop view and control navigation only (from the proj directory) with: 
 
    `rviz -d rviz/irlab_summitxl.rviz`
