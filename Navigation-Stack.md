@@ -92,7 +92,7 @@ Cartographer is another SLAM algorithm (like GMapping) made by Google. The forke
 Sim:
 ````
 roslaunch icclab_summit_xl irlab_sim_summit_xls_complete.launch move_base_robot_a:=true launch_rviz_nav:=true
-ROS_NAMESPACE=summit_xl roslaunch cartographer_ros summit_xl_slam.launch use_sim_time:=true 
+ROS_NAMESPACE=summit_xl roslaunch cartographer_ros summit_xl_slam.launch use_sim_time:=true launch_rviz:=false
 ````
 
 ## Tuning/Debugging
