@@ -24,6 +24,7 @@ rviz -d ~/catkin_ws/src/icclab_summit_xl/rviz/irlab_summitxl.rviz
         <arg name="z_init_pose" default="0"/>
         <arg name="a_init_pose" default="0"/>
         <arg name="debug_mode" default="false"/>
+        <arg name="slam" default="false"/>
 `````
 **Arguments to irlab_sim_summit_xls_complete.launch:**
 ````
@@ -39,6 +40,7 @@ rviz -d ~/catkin_ws/src/icclab_summit_xl/rviz/irlab_summitxl.rviz
         <arg name="gmapping_robot_a" default="false"/>
         <arg name="move_base_robot_a" default="false"/>
         <arg name="amcl_and_mapserver_a" default="false"/>
+        <arg name="slam" default="false"/>
 `````
 
 
@@ -54,14 +56,14 @@ Run the following command to drive the robot by sending navigation goals in a pr
 
 Sim:
 ````
-roslaunch icclab_summit_xl irlab_sim_summit_xls_amcl.launch
+roslaunch icclab_summit_xl irlab_summit_xl_amcl.launch
 ````
 * By default the world brought up is `worlds/summit_xl_office.world` specified by the `gazebo_world` argument (world is same as the willow garage)
 * Set `gazebo_gui:=false` to disable the bring-up of the `gazebo_gui` node (decreases the computational load of gazebo)
 
 ITR:
 ````
-roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_move_base:=true launch_amcl_and_mapserver:=true
+roslaunch icclab_summit_xl irlab_summit_xl_amcl.launch sim:=false
 ````
 * By default the brought up map is `icclab/icclab_latest_map.yaml` specified by the `map_file` argument
 * Maps are found and should be saved in the **icclab_summit_xl/maps** directory
@@ -74,7 +76,7 @@ Run the following command to do SLAM (Simultaneous Localization and Mapping) wit
 
 Sim:
 ````
-roslaunch icclab_summit_xl irlab_sim_summit_xls_gmapping.launch
+roslaunch icclab_summit_xl irlab_summit_xl_gmapping.launch
 ````
 
 * By default the world brought up is `worlds/summit_xl_office.world` specified by the `gazebo_world` argument (world is same as the willow garage)
@@ -82,7 +84,7 @@ roslaunch icclab_summit_xl irlab_sim_summit_xls_gmapping.launch
 
 ITR:
 ````
-roslaunch icclab_summit_xl irlab_summit_xl_complete.launch launch_move_base:=true launch_gmapping:=true
+roslaunch icclab_summit_xl irlab_summit_xl_gmapping.launch sim:=false
 ````
 **NOTE:** Like AMCL, GMapping requires a single LaserScan topic + frame message so the `laserscan_multi_merger` node is again used here which also fixes the sweep lidar angle increment + GMapping [issue](https://github.com/scanse/sweep-ros/issues/14).
 
@@ -114,11 +116,7 @@ ROS_NAMESPACE=summit_xl roslaunch cartographer_ros summit_xl_slam.launch use_sim
 
 **Costmap debug argument:** Add as an argument when bringing up robot `debug_mode:=true` which will publish voxel map. Click checkbox next to *Voxel Grid* topic in RViz to view markers. Example shown below.
 ````
-@ROBOT:$ roslaunch icclab_summit_xl irlab_summit_xl_complete.launch \ 
-> launch_move_base:=true \
-> launch_amcl_and_mapserver:=true \
-> map_file:=icclab/icclab_latest_map.yaml \
-> debug_mode:=true
+@ROBOT:$ roslaunch icclab_summit_xl irlab_summit_xl_slam.launch debug_mode:=true
 @REMOTE_PC:$ rviz -d ~/catkin_ws/src/icclab_summit_xl/rviz/irlab_summitxl.rviz
 ````
 ![Screenshot of voxel grid in rviz](https://github.com/icclab/icclab_summit_xl/blob/master/docs/images/voxel_grid_rviz.png)
