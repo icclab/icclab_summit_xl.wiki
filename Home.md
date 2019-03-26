@@ -49,3 +49,13 @@ On the remote laptop:
     * `SUBSYSTEM=="tty", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", SYMLINK+="front_lidar", GROUP="dialout", MODE="0666", OWNER="summit"`
     * `SUBSYSTEM=="tty", ATTRS{serial}=="DO004TUJ", SYMLINK="rear_lidar", GROUP="dialout", MODE="0666", OWNER="summit"`
 * Scanse LIDAR scan is a point cloud that is converted to a laser scan. Each LIDAR scan is published on to a separate topic (`/summit_xl/scan_front` and `/summit_xl/scan_rear` respectively). Note: If there are no subscribers to these topics, no messages will be seen upon them.
+
+## CI
+### Travis CI
+- The `.travis.yml` specifies the Travis CI configuration 
+- Currently it is setup to automate the process of building and pushing of the updated docker image `robopaas/rosdocked-kinetic-workspace-included:latest`
+- The VMs that Travis provides are not sufficient for testing scripts such as `irlab_summit_xl_amcl.launch`
+
+### run_tests.sh
+- Script to be ran on a local machine (fails on Travis)
+- The script `run_tests.sh` tests the scripts `irlab_summit_xl_amcl.launch` and `pick_and_place_summit_simulation.py` inside a docker container
