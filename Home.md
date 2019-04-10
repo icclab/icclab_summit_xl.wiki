@@ -42,8 +42,7 @@ On the robot:
 On the remote laptop:  
   4. Start rviz for arm control with:
 
-     `roslaunch irlab_remote_grasping_no_move_it.launch`
-
+     roslaunch irlab_remote_grasping_no_move_it.launch
 
 
 * This launch files assumes one [Scanse LIDAR](http://scanse.io) and one [LDS-01](http://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_01/) attached. These LIDARs have static udev rules to correspond to `/dev/front_lidar` and `/dev/rear_lidar`.
