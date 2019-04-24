@@ -166,7 +166,7 @@ _SOLUTION:_ The config file `global_planner_params.yaml` was added to `move_base
 Another modification is the `obstacle_2d_layer` was removed from the global costmap due to the layer's high `raytrace_range` (set to properly clear 2D obstacles in local costmap) which was wrongly setting "unknown" space to "free".
 
 ### Planning retries when robot is stuck
-_ISSUE:_ Planner would attempt to find a plan **once** before executing recovery behavior. Hence, the robot would give up finding a plan very quickly.
+_ISSUE:_ Planner would attempt to only find **one** plan before executing recovery behavior. Hence, the robot would give up finding a plan very quickly.
 
 _SOLUTION_ The following commit [93eea82](https://github.com/icclab/icclab_summit_xl/commit/93eea82d67f4a3a4308f33254fa0a135acf5f0a8) solves the issue. The key parameters in the file `move_base_params.yaml` to tune to solve this issue are the following: `max_planning_retries`, `planner_frequency`, `planner_patience`, and `controller_patience`. Their descriptions are described in the [move_base wiki](http://wiki.ros.org/move_base).
 
