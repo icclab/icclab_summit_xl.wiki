@@ -164,6 +164,12 @@ _ISSUE:_ Global planner was occasionally planning in unknown areas.
 _SOLUTION:_ The config file `global_planner_params.yaml` was added to `move_base.launch` to replace the default `Navfn` global planner with `GlobalPlanner`. The parameter `allow_unknown` was set to `false` and in `costmap_common_params.yaml` the parameter `track_unknown_space` was set to `true`. 
 
 Another modification is the `obstacle_2d_layer` was removed from the global costmap due to the layer's high `raytrace_range` (set to properly clear 2D obstacles in local costmap) which was wrongly setting "unknown" space to "free".
+
+### Planning retries when robot is stuck
+_ISSUE:_ Planner would attempt to find a plan **once** before executing recovery behavior. Hence, the robot would give up finding a plan very quickly.
+
+_SOLUTION_ The following commit [93eea82](https://github.com/icclab/icclab_summit_xl/commit/93eea82d67f4a3a4308f33254fa0a135acf5f0a8) solves the issue. The key parameters in the file `move_base_params.yaml` to tune to solve this issue are the following: `max_planning_retries`, `planner_frequency`, `planner_patience`, and `controller_patience`. Their descriptions are described in the [move_base wiki](http://wiki.ros.org/move_base).
+
 ## Unresolved Issues
 
 ### Rear Scanse LIDAR outputs few valid points 
@@ -174,9 +180,6 @@ The parameter in `teb_local_planner_steel_params.yaml` determines the differenti
 
 ### Merged scan does use data from front LIDAR
 The `scan_combined` topic does not seem to include data from the front LIDAR even though the `laserscan_multi_merger` node is subscribed to the topic `scan_front`.
-
-### Robot gives up planning quite easily if stuck
-The `move_base` node easily gives up trying to find a valid path if robot is stuck or path seems to be blocked. Could potentially be fixed by increasing the parameter `max_planning_retries` in config file `move_base_params.yaml`.
 
 ### Jerky driving
 The physical robot is quite jerky while driving. One idea would be to reduce re-planning rate or to use better LIDAR sensors to get rid of non-existent points.
