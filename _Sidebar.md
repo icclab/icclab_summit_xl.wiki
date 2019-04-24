@@ -7,11 +7,11 @@
    * [GMapping](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#gmapping)
    * [Cartographer](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#cartographer)
 
-### [Tuning/Debugging](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#tuningdebugging)
+3. [**Tuning/Debugging**](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#tuningdebugging)
 
-[Fixed Issues](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#fixed-issues)
-* [laserscan_multi_merger node](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#laserscan_multi_merger-node)
-* [Clearing 2D obstacle layer on costmap](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#clearing-2d-obstacle-layer-obstaclelayer-on-costmap)
-* [Clearing 3D obstacle layer on costmap](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#clearing-2d-obstacle-layer-obstaclelayer-on-costmap)
-* [Planning in unknown areas](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#planning-in-unknown-areas)
+[**Fixed Issues**](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#fixed-issues)
+   * [laserscan_multi_merger node](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#laserscan_multi_merger-node)
+   * [Clearing 2D obstacle layer on costmap](https://github.com/icclab/icclab_summit_xl/wiki/Navigation- Stack#clearing-2d-obstacle-layer-obstaclelayer-on-costmap)
+   * [Clearing 3D obstacle layer on costmap](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#clearing-2d-obstacle-layer-obstaclelayer-on-costmap)
+   * [Planning in unknown areas](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#planning-in-unknown-areas)
 
