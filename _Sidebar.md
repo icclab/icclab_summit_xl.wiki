@@ -1,3 +1,4 @@
+# [Navigation Stack](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack)
 [Viewing Navigation with RViz](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#viewing-navigation-with-rviz)
 
 [Navigation Modes](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#navigation-modes)
