@@ -174,3 +174,14 @@ The parameter in `teb_local_planner_steel_params.yaml` determines the differenti
 
 ### Merged scan does use data from front LIDAR
 The `scan_combined` topic does not seem to include data from the front LIDAR even though the `laserscan_multi_merger` node is subscribed to the topic `scan_front`.
+
+### Robot gives up planning quite easily if stuck
+The `move_base` node easily gives up trying to find a valid path if robot is stuck or path seems to be blocked. Could potentially be fixed by increasing the parameter `max_planning_retries` in config file `move_base_params.yaml`.
+
+### Jerky driving
+The physical robot is quite jerky while driving. One idea would be to reduce re-planning rate or to use better LIDAR sensors to get rid of non-existent points.
+
+## Things to investigate
+
+### Slam toolbox
+https://github.com/SteveMacenski/slam_toolbox 
