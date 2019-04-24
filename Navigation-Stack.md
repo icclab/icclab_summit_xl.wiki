@@ -165,3 +165,12 @@ _SOLUTION:_ The config file `global_planner_params.yaml` was added to `move_base
 
 Another modification is the `obstacle_2d_layer` was removed from the global costmap due to the layer's high `raytrace_range` (set to properly clear 2D obstacles in local costmap) which was wrongly setting "unknown" space to "free".
 ## Unresolved Issues
+
+### Rear Scanse LIDAR outputs few valid points 
+The rear Scanse LIDAR mostly outputs `inf` values, hence very few valid data points. It should be replaced by another LDS-01 (the current sensor on the front).
+
+### Omni-drive does not work
+The parameter in `teb_local_planner_steel_params.yaml` determines the differential driving behavior: `weight_kinematics_nh: 5000`. Setting this parameter to a low value does not result in the robot exhibiting omni-drive behavior even though the teb planner is outputting omni-drive paths. Possible reasons are low velocity/acceleration limits.
+
+### Merged scan does use data from front LIDAR
+The `scan_combined` topic does not seem to include data from the front LIDAR even though the `laserscan_multi_merger` node is subscribed to the topic `scan_front`.
