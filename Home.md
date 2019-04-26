@@ -19,7 +19,7 @@ It allows for simulated and in-the-real work with the Robotnik Summit XL Steel r
 * To decrease speed: hold R1 while pressing 🞩 button 
 * To change Kinematic Mode: hold R1 while pressing R2 (kinematic mode 1 is diff-drive while mode 2 is omni)
 
-Inputs can be displayed on the console output of the roslaunch process.
+Inputs are displayed on the console output of the roslaunch process.
 
 ## Simulation
 * To launch the navigation simulation with AMCL: `roslaunch icclab_summit_xl irlab_summit_xl_amcl.launch`.
