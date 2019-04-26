@@ -7,6 +7,20 @@ It allows for simulated and in-the-real work with the Robotnik Summit XL Steel r
   * The rear LIDAR sensor is a [Scanse sweep](https://www.sparkfun.com/products/retired/14117) (discontinued) and the front is a [LDS-01](http://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_01/) (LIDAR from TurtleBot 3).
   * Attached to the robotic base is a UR5 arm.
 
+## PS4 Controller
+### Setup
+1. Connect the Bluetooth USB adapter to one of the USB ports on the robot
+2. Launch on the robot `roslaunch icclab_summit_xl irlab_summit_xl_complete.launch`
+3. Turn on PS4 controller
+
+### Control
+* To drive: hold R1 while using the two joysticks
+* To increase speed: hold R1 while pressing ▲ button 
+* To decrease speed: hold R1 while pressing 🞩 button 
+* To change Kinematic Mode: hold R1 while pressing R2 (kinematic mode 1 is diff-drive while mode 2 is omni)
+
+Inputs can be displayed on the console output of the roslaunch process.
+
 ## Simulation
 * To launch the navigation simulation with AMCL: `roslaunch icclab_summit_xl irlab_summit_xl_amcl.launch`.
 * To launch the grasping simulation: `roslaunch icclab_summit_xl irlab_sim_summit_xls_grasping.launch`.
