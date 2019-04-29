@@ -2,7 +2,8 @@
 1. [**Viewing Navigation with RViz**](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#viewing-navigation-with-rviz)
 
 2. [**Navigation Modes**](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#navigation-modes)
-   * [teleop](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#teleop)
+   * [Omni vs. Diff](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack/_edit#omni-vs-diff-drive)   
+   * [Teleop](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#teleop)
    * [AMCL](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#amcl)
    * [GMapping](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#gmapping)
    * [Cartographer](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack#cartographer)
