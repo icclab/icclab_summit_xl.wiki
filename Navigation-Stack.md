@@ -24,6 +24,8 @@ rviz -d ~/catkin_ws/src/icclab_summit_xl/rviz/irlab_summitxl.rviz
 	<arg name="debug_mode" default="false"/>
 	<arg name="slam" default="false"/>
 `````
+**NOTE**: The arg `launch_robot_localization` fuses IMU data with odometry to theoretically provide a more accurate robot pose in the odom frame (i.e. less drift, more info on odom frame [here](http://www.ros.org/reps/rep-0105.html#coordinate-frames)). However, from observation it seems the IMU on the summit is very unreliable and hence fusing this data with odometery makes it less accurate. Robotnik has yet to respond to an inquiry regarding this issue.
+
 **Arguments to irlab_sim_summit_xls_complete.launch:**
 ````
         <!-- GAZEBO -->
@@ -40,7 +42,8 @@ rviz -d ~/catkin_ws/src/icclab_summit_xl/rviz/irlab_summitxl.rviz
         <arg name="amcl_and_mapserver_a" default="true"/>
         <arg name="slam" default="false"/>
 `````
-
+### Omni vs. Diff drive
+The argument `omni` determines the drive mode of the robot. By default it is set to true which enables omnidirectional drive by configuring the teb planner and calling the rosservice `set_mode` TODO: add commit + exact rosservice command.
 
 ### Teleop
 Run the following command to manually control the robot with a keyboard ([ROS wiki source](http://wiki.ros.org/teleop_twist_keyboard)).
@@ -173,14 +176,14 @@ _SOLUTION_ The following commit [93eea82](https://github.com/icclab/icclab_summi
 ### Rear Scanse LIDAR outputs few valid points 
 The rear Scanse LIDAR mostly outputs `inf` values, hence very few valid data points. It should be replaced by another LDS-01 (the current sensor on the front).
 
-### Omni-drive does not work
-The parameter in `teb_local_planner_steel_params.yaml` determines the differential driving behavior: `weight_kinematics_nh: 5000`. Setting this parameter to a low value does not result in the robot exhibiting omni-drive behavior even though the teb planner is outputting omni-drive paths. Possible reasons are low velocity/acceleration limits.
-
 ### Merged scan does use data from front LIDAR
 The `scan_combined` topic does not seem to include data from the front LIDAR even though the `laserscan_multi_merger` node is subscribed to the topic `scan_front`.
 
 ### Jerky driving
 The physical robot is quite jerky while driving. One idea would be to reduce re-planning rate or to use better LIDAR sensors to get rid of non-existent points.
+
+### Poor IMU data
+Data from the IMU seems to be very unreliable. When the robot is stationary acceleration values are non-zero.
 
 ## Things to investigate
 
