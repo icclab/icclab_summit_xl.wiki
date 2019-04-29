@@ -182,9 +182,6 @@ The rear Scanse LIDAR mostly outputs `inf` values, hence very few valid data poi
 ### Merged scan does use data from front LIDAR
 The `scan_combined` topic does not seem to include data from the front LIDAR even though the `laserscan_multi_merger` node is subscribed to the topic `scan_front`.
 
-### Jerky driving
-The physical robot is quite jerky while driving. One idea would be to reduce re-planning rate or to use better LIDAR sensors to get rid of non-existent points.
-
 ### Poor IMU data
 Data from the IMU seems to be very unreliable. When the robot is stationary acceleration values are non-zero.
 
