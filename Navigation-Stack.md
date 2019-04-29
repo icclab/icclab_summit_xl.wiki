@@ -43,7 +43,10 @@ rviz -d ~/catkin_ws/src/icclab_summit_xl/rviz/irlab_summitxl.rviz
         <arg name="slam" default="false"/>
 `````
 ### Omni vs. Diff drive
-The argument `omni` determines the drive mode of the robot. By default it is set to true which enables omnidirectional drive by configuring the teb planner and calling the rosservice `set_mode` TODO: add commit + exact rosservice command.
+The argument `omni` determines the drive mode of the robot. By default it is set to true which enables omnidirectional drive by configuring the teb planner and executing the command below. Mode 2 corresponds to omni kinematics while mode 1 is diff. 
+`````
+rosservice call /summit_xl/set_mode "mode: 2"
+`````
 
 ### Teleop
 Run the following command to manually control the robot with a keyboard ([ROS wiki source](http://wiki.ros.org/teleop_twist_keyboard)).
