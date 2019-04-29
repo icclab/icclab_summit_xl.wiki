@@ -2,29 +2,27 @@
 This page gives useful information on the navigation stack that runs on Summit XL such as navigation modes, parameter descriptions, and debugging.
 
 ## Viewing Navigation with RViz
-Launching the simulation launch files automatically brings up RViz with the navigation config. For ITR execute the following command to bring up RViz.
+Launching the simulation launch files by default bring up RViz with the navigation config. For ITR execute the following command to bring up RViz.
 ````
 rviz -d ~/catkin_ws/src/icclab_summit_xl/rviz/irlab_summitxl.rviz
 ````
 
 ## Navigation Modes
-**NOTE:** currently only differential driving works and has been tested properly in autonomous mode (velocity limits of planner seem to be too low for omni driving to be possible). The following parameter in ``teb_local_planner_steel_params.yaml`` determines the differential driving behavior: ``weight_kinematics_nh: 5000``. Also note the default argument ``omni:=true`` in ``irlab_summit_xl_complete.launch`` sets everything in the stack for omni-drive even though actual driving behavior is diff. The argument is left as motivation for proper omni driving to be implemented in the future.
-
 **Arguments to irlab_summit_xl_complete.launch:** Below are all the possible navigation stack arguments that can be set. Their descriptions are given within the wiki.
 ````
-        <arg name="teleop" default="false"/> 
-        <arg name="launch_robot_localization" default="false"/>
-        <arg name="omni" default="true"/> 
-        <arg name="launch_move_base" default="false"/>
-        <arg name="launch_gmapping" default="false"/>
-        <arg name="launch_amcl_and_mapserver" default="false"/>
-        <arg name="map_file" default="icclab/icclab_latest_map.yaml"/>
-        <arg name="x_init_pose" default="0"/>
-        <arg name="y_init_pose" default="0"/>
-        <arg name="z_init_pose" default="0"/>
-        <arg name="a_init_pose" default="0"/>
-        <arg name="debug_mode" default="false"/>
-        <arg name="slam" default="false"/>
+	<arg name="teleop" default="false"/>
+	<arg name="launch_robot_localization" default="false"/>
+	<arg name="omni" default="true"/>
+	<arg name="launch_move_base" default="false"/>
+	<arg name="launch_gmapping" default="false"/>
+	<arg name="launch_amcl_and_mapserver" default="false"/>
+	<arg name="map_file" default="icclab/icclab_latest_map.yaml"/>
+	<arg name="x_init_pose" default="-16.910"/>
+	<arg name="y_init_pose" default="-0.777"/>
+	<arg name="z_init_pose" default="0.0"/>
+	<arg name="a_init_pose" default="-1.597"/>
+	<arg name="debug_mode" default="false"/>
+	<arg name="slam" default="false"/>
 `````
 **Arguments to irlab_sim_summit_xls_complete.launch:**
 ````
@@ -34,12 +32,12 @@ rviz -d ~/catkin_ws/src/icclab_summit_xl/rviz/irlab_summitxl.rviz
         <arg name="gazebo_gui" default="true"/>
 
         <!-- NAV STACK PARAMS -->
-        <arg name="launch_rviz_nav" default="false"/>
+        <arg name="launch_rviz_nav" default="true"/>
         <arg name="map_file_a" default="willow_garage/willow_garage.yaml"/>
         <arg name="localization_robot_a" default="false"/>
         <arg name="gmapping_robot_a" default="false"/>
-        <arg name="move_base_robot_a" default="false"/>
-        <arg name="amcl_and_mapserver_a" default="false"/>
+        <arg name="move_base_robot_a" default="true"/>
+        <arg name="amcl_and_mapserver_a" default="true"/>
         <arg name="slam" default="false"/>
 `````
 
