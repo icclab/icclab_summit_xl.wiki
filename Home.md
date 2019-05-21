@@ -8,6 +8,7 @@ It allows for simulated and in-the-real work with the Robotnik Summit XL Steel r
   * Attached to the robotic base is a UR5 arm.
 
 ## PS4 Controller
+**Note:** The serial number of the robot is found behind the PS4 controller.
 ### Setup
 1. Connect the Bluetooth USB adapter to one of the USB ports on the robot
 2. Launch on the robot `roslaunch icclab_summit_xl irlab_summit_xl_complete.launch`
@@ -42,7 +43,7 @@ Check the [Navigation Stack Wiki](https://github.com/icclab/icclab_summit_xl/wik
 
 ### Arm control
 On the robot:
-  1. Start base and robot model 
+  1. Start base and robot model The serial number of the robot is found behind th
 
      `roslaunch icclab_summit_xl irlab_summit_xl_complete.launch`
   
@@ -73,5 +74,5 @@ On the remote laptop:
 - The VMs that Travis provides are not sufficient for testing scripts such as `irlab_summit_xl_amcl.launch`
 
 ### run_tests.sh
-- Script to be ran on a local machine (fails on Travis)
+- Script needs to run on a local machine (fails on Travis)
 - The script `run_tests.sh` tests the scripts `irlab_summit_xl_amcl.launch` and `pick_and_place_summit_simulation.py` inside a docker container
