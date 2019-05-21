@@ -8,7 +8,7 @@ It allows for simulated and in-the-real work with the Robotnik Summit XL Steel r
   * Attached to the robotic base is a UR5 arm.
 
 ## PS4 Controller
-**Note:** The serial number of the robot is found behind the PS4 controller.
+**Note:** The serial number of the robot is found on top of the PS4 controller (also the hostname of the robot).
 ### Setup
 1. Connect the Bluetooth USB adapter to one of the USB ports on the robot
 2. Launch on the robot `roslaunch icclab_summit_xl irlab_summit_xl_complete.launch`
