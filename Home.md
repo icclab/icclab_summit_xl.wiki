@@ -42,8 +42,8 @@ For the grasping project you can test the python script (under the scripts subfo
 Check the [Navigation Stack Wiki](https://github.com/icclab/icclab_summit_xl/wiki/Navigation-Stack) for more information.
 
 ### Arm control
-On the robot:
-  1. Start base and robot model The serial number of the robot is found behind th
+**On the robot:**
+  1. Start base and robot model
 
      `roslaunch icclab_summit_xl irlab_summit_xl_complete.launch`
   
@@ -55,10 +55,11 @@ On the robot:
 
      `roslaunch icclab_summit_xl irlab_summit_xl_move_it.launch`
 
-On the remote laptop:  
+**On the remote laptop:** 
+
   4. Start rviz for arm control with:
 
-     roslaunch irlab_remote_grasping_no_move_it.launch
+     `roslaunch irlab_remote_grasping_no_move_it.launch`
 
 
 * This launch files assumes one [Scanse LIDAR](http://scanse.io) and one [LDS-01](http://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_01/) attached. These LIDARs have static udev rules to correspond to `/dev/front_lidar` and `/dev/rear_lidar`.
