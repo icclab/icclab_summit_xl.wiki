@@ -172,7 +172,12 @@ Another modification is the `obstacle_2d_layer` was removed from the global cost
 ### Planning retries when robot is stuck
 _ISSUE:_ Planner would attempt to only find **one** plan before executing recovery behavior. Hence, the robot would give up finding a plan very quickly.
 
-_SOLUTION_ The following commit [93eea82](https://github.com/icclab/icclab_summit_xl/commit/93eea82d67f4a3a4308f33254fa0a135acf5f0a8) solves the issue. The key parameters in the file `move_base_params.yaml` to tune to solve this issue are the following: `max_planning_retries`, `planner_frequency`, `planner_patience`, and `controller_patience`. Their descriptions are described in the [move_base wiki](http://wiki.ros.org/move_base).
+_SOLUTION:_ The following commit [93eea82](https://github.com/icclab/icclab_summit_xl/commit/93eea82d67f4a3a4308f33254fa0a135acf5f0a8) solves the issue. The key parameters in the file `move_base_params.yaml` to tune to solve this issue are the following: `max_planning_retries`, `planner_frequency`, `planner_patience`, and `controller_patience`. Their descriptions are described in the [move_base wiki](http://wiki.ros.org/move_base).
+
+### Poor IMU data
+_ISSUE:_ Data from the IMU was very unreliable. When the robot was stationary acceleration values were non-zero. Used [rqt_plot](http://wiki.ros.org/rqt_plot) to produce image showing inaccurate imu data.
+
+_SOLUTION:_ We sent our imu to Robotnik, fixed it, and sent it back.
 
 ## Unresolved Issues
 
@@ -181,9 +186,6 @@ The rear Scanse LIDAR mostly outputs `inf` values, hence very few valid data poi
 
 ### Merged scan does use data from front LIDAR
 The `scan_combined` topic does not seem to include data from the front LIDAR even though the `laserscan_multi_merger` node is subscribed to the topic `scan_front`.
-
-### Poor IMU data
-Data from the IMU seems to be very unreliable. When the robot is stationary acceleration values are non-zero.
 
 ## Things to investigate
 
