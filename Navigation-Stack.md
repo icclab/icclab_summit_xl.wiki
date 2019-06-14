@@ -24,7 +24,7 @@ rviz -d ~/catkin_ws/src/icclab_summit_xl/rviz/irlab_summitxl.rviz
 	<arg name="debug_mode" default="false"/>
 	<arg name="slam" default="false"/>
 `````
-**NOTE**: The arg `launch_robot_localization` fuses IMU data with odometry to theoretically provide a more accurate robot pose in the odom frame (i.e. less drift, more info on odom frame [here](http://www.ros.org/reps/rep-0105.html#coordinate-frames)). However, from observation it seems the IMU on the summit is very unreliable and hence fusing this data with odometery makes it less accurate. Robotnik has yet to respond to an inquiry regarding this issue.
+**NOTE**: The arg `launch_robot_localization` fuses IMU data with odometry to theoretically provide a more accurate robot pose in the odom frame (i.e. less drift, more info on odom frame [here](http://www.ros.org/reps/rep-0105.html#coordinate-frames)).
 
 **Arguments to irlab_sim_summit_xls_complete.launch:**
 ````
@@ -98,13 +98,20 @@ rosrun map_server map_saver map:=/summit_xl/map -f ~/catkin_ws/src/icclab_summit
 ````
 
 ### Cartographer
-Cartographer is another SLAM algorithm (like GMapping) made by Google. The forked repository is [here](https://github.com/icclab/cartographer_ros) which contains [gathered notes](https://github.com/icclab/cartographer_ros/blob/master/docs/source/notes.rst) and useful information while experimenting with the cartographer.
+Cartographer is another SLAM algorithm (like GMapping) made by Google. The forked repository is [here](https://github.com/icclab/cartographer_ros) which contains [gathered notes](https://github.com/icclab/cartographer_ros/blob/master/docs/source/notes.rst) and useful information while experimenting with cartographer.
 
 Sim:
 ````
-roslaunch icclab_summit_xl irlab_sim_summit_xls_complete.launch move_base_robot_a:=true launch_rviz_nav:=true slam:=true
+roslaunch icclab_summit_xl irlab_summit_xl_cartographer.launch
 ROS_NAMESPACE=summit_xl roslaunch cartographer_ros summit_xl_slam.launch use_sim_time:=true launch_rviz:=false
 ````
+
+ITR:
+````
+roslaunch icclab_summit_xl irlab_summit_xl_cartographer.launch sim:=false
+ROS_NAMESPACE=summit_xl roslaunch cartographer_ros summit_xl_slam.launch use_sim_time:=false launch_rviz:=false
+````
+**NOTE:** Cartographer is currently not installed on the summit and needs to launched on a separate machine.
 
 ## Tuning/Debugging
 **NOTE:** Tuning parameters should be done in a systematic and controlled way. It is crucial to start experimenting with the system defaults and then tune parameters individually according to needs. Documentation of parameters should be added as comments in configuration files.
@@ -177,7 +184,7 @@ _SOLUTION:_ The following commit [93eea82](https://github.com/icclab/icclab_summ
 ### Poor IMU data
 _ISSUE:_ Data from the IMU was very unreliable. When the robot was stationary acceleration values were non-zero. Used [rqt_plot](http://wiki.ros.org/rqt_plot) to produce image showing inaccurate imu data.
 
-_SOLUTION:_ We sent our imu to Robotnik, fixed it, and sent it back.
+_SOLUTION:_ We sent our imu to Robotnik. They fixed it and sent it back.
 
 ## Unresolved Issues
 
