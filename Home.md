@@ -49,7 +49,7 @@ Check the [Navigation Stack Wiki](https://github.com/icclab/icclab_summit_xl/wik
   
   2. Start the arm 
 
-     `roslaunch icclab_summit_xl irlab_summit_xl_bringup_arm.launch`
+     `ROS_NAMESPACE=summit_xl roslaunch icclab_summit_xl irlab_summit_xl_bringup_arm.launch`
   
   3. Start move_it 
 
