@@ -129,6 +129,7 @@ ROS_NAMESPACE=summit_xl roslaunch cartographer_ros summit_xl_slam.launch use_sim
 * This is a good reference for tuning the [teb local planner](http://wiki.ros.org/teb_local_planner/Tutorials/Frequently%20Asked%20Questions)
 
 * A MUST READ -> [ROS Navigation Tuning Guide](http://kaiyuzheng.me/documents/navguide.pdf)
+  * [Updated ROS Navigation Tuning Guide](https://arxiv.org/pdf/1706.09068)
 
 **Costmap debug argument:** Add as an argument when bringing up robot `debug_mode:=true` which will publish voxel map. Click checkbox next to *Voxel Grid* topic in RViz to view markers. Example shown below.
 ````
