@@ -59,7 +59,7 @@ Check the [Navigation Stack Wiki](https://github.com/icclab/icclab_summit_xl/wik
 
   4. Make sure your ROS networking is set up correctly and you connect to the remote ROS master. Start rviz for arm control with:
 
-     `rviz -d icclab_summit_xl/rviz/grasping.rviz`
+     `ROS_NAMESPACE=summit_xl rviz -d icclab_summit_xl/rviz/grasping.rviz`
 
 
 * This launch files assumes one [Scanse LIDAR](http://scanse.io) and one [LDS-01](http://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_01/) attached. These LIDARs have static udev rules to correspond to `/dev/front_lidar` and `/dev/rear_lidar`.
