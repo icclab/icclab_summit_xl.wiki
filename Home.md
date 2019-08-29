@@ -45,11 +45,11 @@ Check the [Navigation Stack Wiki](https://github.com/icclab/icclab_summit_xl/wik
 **On the robot:**
   1. Start base and robot model
 
-     `ROS_NAMESPACE=summit_xl roslaunch icclab_summit_xl irlab_summit_xl_complete.launch`
+     `roslaunch icclab_summit_xl irlab_summit_xl_complete.launch`
   
   2. Start the arm 
 
-     `roslaunch icclab_summit_xl irlab_summit_xl_bringup_arm.launch`
+     `ROS_NAMESPACE=summit_xl roslaunch icclab_summit_xl irlab_summit_xl_bringup_arm.launch`
   
   3. Start move_it 
 
@@ -57,9 +57,9 @@ Check the [Navigation Stack Wiki](https://github.com/icclab/icclab_summit_xl/wik
 
 **On the remote laptop:** 
 
-  4. Start rviz for arm control with:
+  4. Make sure your ROS networking is set up correctly and you connect to the remote ROS master. Start rviz for arm control with:
 
-     `roslaunch irlab_remote_grasping_no_move_it.launch`
+     `rviz -d icclab_summit_xl/rviz/grasping.rviz`
 
 
 * This launch files assumes one [Scanse LIDAR](http://scanse.io) and one [LDS-01](http://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_01/) attached. These LIDARs have static udev rules to correspond to `/dev/front_lidar` and `/dev/rear_lidar`.
