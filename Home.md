@@ -4,7 +4,7 @@ The repository has the base scripts for the summit_xl robot (from Robotnik) at I
 It allows for simulated and in-the-real work with the Robotnik Summit XL Steel robot.
 
 ## Model
-  * The rear LIDAR sensor is a [Scanse sweep](https://www.sparkfun.com/products/retired/14117) (discontinued) and the front is a [LDS-01](http://emanual.robotis.com/docs/en/platform/turtlebot3/appendix_lds_01/) (LIDAR from TurtleBot 3).
+  * We are using Hokuyo UTM-30LX lidars
   * Attached to the robotic base is a UR5 arm.
 
 ## PS4 Controller
@@ -27,7 +27,7 @@ Inputs are displayed on the console output of the roslaunch process.
 * To launch the grasping simulation: `roslaunch icclab_summit_xl irlab_sim_summit_xls_grasping.launch`.
 * To launch both the grasping and navigation simulation: `roslaunch icclab_summit_xl irlab_sim_summit_xls_complete.launch`
 	
-For the grasping project you can test the python script (under the scripts subfolder) to grasp the given object in the environment: `python pick_and_place_summit_simulation.py`. Our default setup uses a Schunk gripper. but you can  also simulate a Robotiq gripper by setting a parameter: `roslaunch icclab_summit_xl irlab_sim_summit_xls_grasping.launch robotiq_gripper:=true` and test it with the corresponding python script: `python pick_and_place_summit_simulation_robotiq.py`. 
+For the grasping project you can test the python script (under the scripts subfolder) to grasp the given object in the environment: `python pick_and_place_summit_simulation.py`. Our default setup uses a Schunk gripper. but you can  also simulate a Robotiq gripper by setting a parameter: `roslaunch icclab_summit_xl irlab_sim_summit_xls_grasping.launch robotiq_gripper:=true` and test it with the corresponding arg passed for python script: `python pick_and_place_summit_simulation.py robotiq`. 
 
 ## In-The-Real (ITR)
 
